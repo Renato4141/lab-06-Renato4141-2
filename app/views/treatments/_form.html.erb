@@ -1,3 +1,4 @@
+<%= render "shared/error_messages", object: treatment %>
 <%= form_with(model: [appointment, treatment]) do |f| %>
   <div class="mb-3">
     <%= f.label :name, class: "form-label" %>
