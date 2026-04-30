@@ -3697,3 +3697,144 @@ Processing by PetsController#index as HTML
 Completed 200 OK in 16ms (Views: 10.6ms | ActiveRecord: 1.6ms (6 queries, 2 cached) | GC: 0.0ms)
 
 
+Started GET "/" for 127.0.0.1 at 2026-04-30 10:01:18 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (3.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03Renato4141'*/[0m
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (24.7ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:18
+  [1m[36mPet Count (7.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 1 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  [1m[36mPet Count (1.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 2 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  [1m[36mPet Count (0.9ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 3 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  Rendered owners/index.html.erb within layouts/application (Duration: 167.9ms | GC: 41.3ms)
+  Rendered layouts/_navbar.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 208.4ms | GC: 51.0ms)
+Completed 200 OK in 334ms (Views: 181.3ms | ActiveRecord: 58.2ms (4 queries, 0 cached) | GC: 51.0ms)
+
+
+Unable to resolve './fonts/bootstrap-icons.woff2' for missing asset 'fonts/bootstrap-icons.woff2' in application.css
+Unable to resolve './fonts/bootstrap-icons.woff' for missing asset 'fonts/bootstrap-icons.woff' in application.css
+Started GET "/pets" for 127.0.0.1 at 2026-04-30 10:01:23 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:26
+  [1m[36mOwner Load (0.7ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 1 LIMIT 1 /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 1 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mOwner Load (1.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 2 LIMIT 1 /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 3 LIMIT 1 /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 2 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:31
+  Rendered pets/index.html.erb within layouts/application (Duration: 53.0ms | GC: 6.6ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 53.8ms | GC: 6.6ms)
+Completed 200 OK in 57ms (Views: 51.6ms | ActiveRecord: 3.0ms (6 queries, 2 cached) | GC: 7.1ms)
+
+
+Started GET "/vets" for 127.0.0.1 at 2026-04-30 10:01:25 -0400
+Processing by VetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering vets/index.html.erb within layouts/application
+  [1m[36mVet Load (2.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*action='index',application='Lab03Renato4141',controller='vets'*/[0m
+  ↳ app/views/vets/index.html.erb:23
+  Rendered vets/index.html.erb within layouts/application (Duration: 11.6ms | GC: 0.7ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.8ms | GC: 0.7ms)
+Completed 200 OK in 19ms (Views: 10.2ms | ActiveRecord: 3.5ms (1 query, 0 cached) | GC: 1.6ms)
+
+
+Started GET "/appointments" for 127.0.0.1 at 2026-04-30 10:01:25 -0400
+Processing by AppointmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (4.0ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03Renato4141',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:25
+  [1m[36mPet Load (0.8ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" IN (1, 2, 3, 4, 5) /*action='index',application='Lab03Renato4141',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:25
+  [1m[36mVet Load (0.6ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" IN (1, 2) /*action='index',application='Lab03Renato4141',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:25
+  Rendered appointments/index.html.erb within layouts/application (Duration: 32.3ms | GC: 0.9ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 33.6ms | GC: 0.9ms)
+Completed 200 OK in 40ms (Views: 27.5ms | ActiveRecord: 6.8ms (3 queries, 0 cached) | GC: 1.2ms)
+
+
+Started GET "/owners" for 127.0.0.1 at 2026-04-30 10:01:27 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.7ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:18
+  [1m[36mPet Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 1 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  [1m[36mPet Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 2 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  [1m[36mPet Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 3 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  Rendered owners/index.html.erb within layouts/application (Duration: 10.3ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.6ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 9.9ms | ActiveRecord: 2.2ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for 127.0.0.1 at 2026-04-30 10:01:27 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:26
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 1 LIMIT 1 /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 1 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 2 LIMIT 1 /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 3 LIMIT 1 /*action='index',application='Lab03Renato4141',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:31
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 2 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:31
+  Rendered pets/index.html.erb within layouts/application (Duration: 11.6ms | GC: 0.8ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.3ms | GC: 0.8ms)
+Completed 200 OK in 14ms (Views: 11.3ms | ActiveRecord: 1.5ms (6 queries, 2 cached) | GC: 0.8ms)
+
+
+Started GET "/vets" for 127.0.0.1 at 2026-04-30 10:01:28 -0400
+Processing by VetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering vets/index.html.erb within layouts/application
+  [1m[36mVet Load (0.5ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*action='index',application='Lab03Renato4141',controller='vets'*/[0m
+  ↳ app/views/vets/index.html.erb:23
+  Rendered vets/index.html.erb within layouts/application (Duration: 3.4ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.4ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 4.4ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for 127.0.0.1 at 2026-04-30 10:01:29 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:18
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 1 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 2 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 3 /*action='index',application='Lab03Renato4141',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:23
+  Rendered owners/index.html.erb within layouts/application (Duration: 6.7ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 7.0ms | ActiveRecord: 1.2ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
