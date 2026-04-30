@@ -3,7 +3,7 @@ require "test_helper"
 class TreatmentsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @appointment = appointments(:one)
-    @treatment = treatments(:one)
+    @treatment = @appointment.treatments.first || treatments(:one)
   end
 
   test "should get new" do
@@ -37,7 +37,7 @@ class TreatmentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update treatment" do
     patch appointment_treatment_url(@appointment, @treatment), params: {
-      treatment: { name: "Updated" }
+      treatment: { name: "Updated Treatment" }
     }
 
     assert_redirected_to appointment_url(@appointment)

@@ -1,5 +1,5 @@
 class Vet < ApplicationRecord
-    has_many :appointments
+    has_many :appointments, dependent: :destroy
 
     def normalize_email
         self.email = email.to_s.strip.downcase

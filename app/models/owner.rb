@@ -1,5 +1,5 @@
 class Owner < ApplicationRecord
-    has_many :pets
+    has_many :pets, dependent: :destroy
 
     def normalize_email
         self.email = email.to_s.downcase.strip

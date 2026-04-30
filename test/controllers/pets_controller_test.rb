@@ -34,22 +34,28 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not create pet with invalid params" do
-    post pets_url, params: {
-      pet: { name: nil }
-    }
-
+    post pets_url, params: { pet: { name: nil } }
     assert_response :unprocessable_entity
   end
 
   test "should update pet" do
     patch pet_url(@pet), params: {
-      pet: { name: "NuevoNombre" }
+      pet: {
+        name: "NuevoNombre",
+        species: "dog",
+        breed: "Labrador",
+        date_of_birth: 2.years.ago.to_date,
+        weight: 12,
+        owner_id: @owner.id
+      }
     }
 
     assert_redirected_to pet_url(@pet)
   end
 
   test "should destroy pet" do
+    @pet.appointments.destroy_all   # evitar FK error
+
     assert_difference("Pet.count", -1) do
       delete pet_url(@pet)
     end

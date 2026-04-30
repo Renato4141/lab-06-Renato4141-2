@@ -1,6 +1,6 @@
 class Pet < ApplicationRecord
   belongs_to :owner
-  has_many :appointments
+  has_many :appointments, dependent: :destroy
 
   def date_not_in_future
     if date_of_birth.present? && date_of_birth > Date.today

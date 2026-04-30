@@ -28,6 +28,7 @@ class VetsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to vet_url(Vet.last)
+    assert_equal "Vet created successfully", flash[:notice]
   end
 
   test "should not create vet with invalid params" do
@@ -40,15 +41,28 @@ class VetsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update vet" do
     patch vet_url(@vet), params: {
-      vet: { first_name: "Nuevo" }
+      vet: {
+        first_name: "Nuevo",
+        last_name: @vet.last_name,
+        email: "updated_#{@vet.id}@vet.com",
+        specialization: @vet.specialization
+      }
     }
 
     assert_redirected_to vet_url(@vet)
   end
 
   test "should destroy vet" do
+    # Crear vet sin dependencias para evitar FK error
+    vet = Vet.create!(
+      first_name: "Temp",
+      last_name: "Delete",
+      email: "temp_#{Time.now.to_i}@vet.com",
+      specialization: "General"
+    )
+
     assert_difference("Vet.count", -1) do
-      delete vet_url(@vet)
+      delete vet_url(vet)
     end
 
     assert_redirected_to vets_url

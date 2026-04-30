@@ -25,7 +25,7 @@ class AppointmentsControllerTest < ActionDispatch::IntegrationTest
           vet_id: @vet.id,
           date: Time.current,
           reason: "Check",
-          status: "pending"
+          status: "scheduled"
         }
       }
     end

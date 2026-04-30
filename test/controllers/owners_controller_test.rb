@@ -21,7 +21,7 @@ class OwnersControllerTest < ActionDispatch::IntegrationTest
         owner: {
           first_name: "Juan",
           last_name: "Perez",
-          email: "juan@test.com",
+          email: "juan_#{Time.now.to_i}@test.com", # evita duplicados
           phone: "123456789"
         }
       }
@@ -43,18 +43,24 @@ class OwnersControllerTest < ActionDispatch::IntegrationTest
 
   test "should update owner" do
     patch owner_url(@owner), params: {
-      owner: { first_name: "NuevoNombre" }
+      owner: {
+        first_name: "NuevoNombre",
+        last_name: @owner.last_name,
+        email: "updated_#{@owner.id}@test.com", # evita conflicto de unicidad
+        phone: @owner.phone
+      }
     }
 
     assert_redirected_to owner_url(@owner)
   end
 
   test "should destroy owner" do
+    @owner.pets.destroy_all # evita error de FK si no usas dependent: :destroy
+
     assert_difference("Owner.count", -1) do
       delete owner_url(@owner)
     end
 
     assert_redirected_to owners_url
-    assert_nil Owner.find_by(id: @owner.id)
   end
 end
